@@ -1,185 +1,31 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
-  <title>SILVA BLOX - Contas Blox Fruits</title>
+  <meta charset="UTF-8">
+  <title>SILVA BLOX - Contas e Frutas Blox Fruits</title>
   <style>
-    * { margin: 0; padding: 0; font-family: 'Arial'; }
-    body { background: #0a0f1e; color: white; }
-    
-    header { background: #0a1a3a; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; }
-  .logo { font-size: 28px; font-weight: bold; color: #00c3ff; }
-  .logo span { color: #ff8c00; }
-  .btn { background: #00c3ff; padding: 10px 20px; border-radius: 8px; color: white; text-decoration: none; font-weight: bold; border: none; cursor: pointer; }
-  .btn:hover { background: #0099cc; }
-    
-   .banner { background: linear-gradient(90deg, #00c3ff, #0066ff); padding: 60px 20px; text-align: center; }
-  .banner h1 { font-size: 48px; text-shadow: 2px 2px 4px #000; }
-  .banner p { font-size: 18px; margin-top: 10px; color: #ffff00; font-weight: bold; }
-    
-    #estoque { display: flex; flex-wrap: wrap; justify-content: center; padding: 40px 20px; gap: 25px; }
- .conta { background: #1a2540; border: 2px solid #00c3ff; border-radius: 15px; padding: 25px; width: 320px; text-align: center; transition: 0.3s; }
- .conta:hover { transform: scale(1.05); border-color: #00ff88; }
- .conta h3 { color: #00c3ff; font-size: 24px; margin-bottom: 15px; }
- .preco { color: #00ff88; font-size: 28px; font-weight: bold; margin: 15px 0; }
- .status { color: #00ff88; font-weight: bold; }
+    body {margin:0; font-family:Arial; background:#0a0a0a; color:white; text-align:center;}
+    .topo {background: linear-gradient(90deg, #00aaff, #0066ff); padding:40px;}
+    .topo h1 {font-size:50px; margin:0;}
+    .topo p {color:yellow; font-weight:bold; font-size:18px;}
+    .rodape {background:#001a33; padding:20px; margin-top:50px;}
   </style>
 </head>
 <body>
-
-  <header>
-    <div>📱 Instagram | TikTok | Discord</div>
-    <div class="logo">SILVA<span>BLOX</span></div>
-    <a href="#" class="btn">Fale Conosco</a>
-  </header>
-
-  <div class="banner">
+  <div class="topo">
     <h1>SILVA BLOX</h1>
     <p>🔥 ENTREGA EM ATÉ 5 MINUTOS | 100% SEGURANÇA 🔥</p>
   </div>
 
-  <div id="estoque">Carregando contas...</div>
+  <h2>EM BREVE: CONTAS E FRUTAS AQUI</h2>
+  <p>Chama no WhatsApp pra comprar: <b>(SEU NUMERO)</b></p>
 
-  <script>
-    const linkPlanilha = "https://docs.google.com/spreadsheets/d/1BByTOjDytMEK0qjMOdRvipTnmL6v4GNxDzHAMUuKjXM/gviz/tq?tqx=out:json";
-    
-    fetch(linkPlanilha)
-   .then(res => res.text())
-   .then(data => {
-        const json = JSON.parse(data.substr(47).slice(0, -2));
-        let html = "";
-        json.table.rows.forEach((row, i) => {
-          if(i > 0 && row.c[3].v == "DISPONIVEL") {
-            html += `
-              <div class="conta">
-                <h3>${row.c[0].v}</h3>
-                <p><b>Usuário:</b> ${row.c[1].v}</p>
-                <p><b>Status:</b> <span class="status">${row.c[3].v}</span></p>
-                <p class="preco">R$ ${row.c[5].v}</p>
-                <button class="btn" onclick="alert('Chama no suporte pra comprar!')">COMPRAR AGORA</button>
-              </div>
-            `;
-          }
-        });
-        document.getElementById("estoque").innerHTML = html;
-      })
-   .catch(() => {
-        document.getElementById("estoque").innerHTML = "Erro ao carregar. Atualize a página.";
-      });
-  </script>
-</body>
-</html><!DOCTYPE html>
-<html>
-<head>
-  <title>SILVA BLOX - Contas Blox Fruits</title>
-  <style>
-    * { margin: 0; padding: 0; font-family: Arial; }
-    body { background: #0a0f1e; color: white; }
-    
-    header { background: #0a1a3a; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; }
-   .logo { font-size: 28px; font-weight: bold; color: #00c3ff; }
-   .logo span { color: #ff8c00; }
-   .btn { background: #00c3ff; padding: 10px 20px; border-radius: 8px; color: white; text-decoration: none; font-weight: bold; border: none; cursor: pointer; font-size: 16px; }
-   .btn:hover { background: #0099cc; }
-    
-   .banner { background: linear-gradient(90deg, #00c3ff, #0066ff); padding: 60px 20px; text-align: center; }
-   .banner h1 { font-size: 48px; text-shadow: 2px 2px 4px #000; }
-   .banner p { font-size: 18px; margin-top: 10px; color: #ffff00; font-weight: bold; }
-    
-    #estoque { display: flex; flex-wrap: wrap; justify-content: center; padding: 40px 20px; gap: 25px; }
-    
-    /* CARD NOVO ESTILO BLOX PIECE */
-   .conta { 
-      background: #1a2540; 
-      border: 2px solid #00c3ff; 
-      border-radius: 15px; 
-      width: 350px; 
-      overflow: hidden;
-      transition: 0.3s; 
-    }
-   .conta:hover { transform: translateY(-5px); box-shadow: 0 0 20px #00c3ff; }
-    
-   .conta-topo {
-      background: linear-gradient(135deg, #00c3ff, #0066ff);
-      padding: 15px;
-      text-align: center;
-      font-size: 20px;
-      font-weight: bold;
-      color: white;
-    }
-    
-   .conta-img {
-      background: #0a0f1e;
-      padding: 20px;
-      text-align: center;
-    }
-  <!DOCTYPE html>
-<html>
-<head>
-  <title>SILVA BLOX - Contas Blox Fruits</title>
-  <style>
-    * { margin: 0; padding: 0; font-family: Arial; }
-    body { background: #0a0f1e; color: white; }
-    header { background: #0a1a3a; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; }
-   .logo { font-size: 28px; font-weight: bold; color: #00c3ff; }
-   .logo span { color: #ff8c00; }
-   .btn { background: #00c3ff; padding: 10px 20px; border-radius: 8px; color: white; text-decoration: none; font-weight: bold; border: none; cursor: pointer; font-size: 16px; }
-   .banner { background: linear-gradient(90deg, #00c3ff, #0066ff); padding: 60px 20px; text-align: center; }
-   .banner h1 { font-size: 48px; text-shadow: 2px 2px 4px #000; }
-   .banner p { font-size: 18px; margin-top: 10px; color: #ffff00; font-weight: bold; }
-   #estoque { display: flex; flex-wrap: wrap; justify-content: center; padding: 40px 20px; gap: 25px; }
-   .conta { background: #1a2540; border: 2px solid #00c3ff; border-radius: 15px; width: 350px; overflow: hidden; transition: 0.3s; }
-   .conta:hover { transform: translateY(-5px); box-shadow: 0 0 20px #00c3ff; }
-   .conta-topo { background: linear-gradient(135deg, #00c3ff, #0066ff); padding: 15px; text-align: center; font-size: 20px; font-weight: bold; }
-   .conta-img { background: #0a0f1e; padding: 20px; text-align: center; }
-   .conta-img img { width: 100px; height: 100px; border-radius: 10px; border: 3px solid #00c3ff; }
-   .conta-info { padding: 20px; text-align: center; }
-   .conta-info h3 { color: #00c3ff; font-size: 18px; margin-bottom: 10px; }
-   .preco { color: #00ff88; font-size: 28px; font-weight: bold; margin: 10px 0; }
-   .entrega { font-size: 12px; color: #aaa; margin-bottom: 15px; }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div>📱 Instagram | TikTok | Discord</div>
-    <div class="logo">SILVA<span>BLOX</span></div>
-    <a href="#" class="btn">Fale Conosco</a>
-  </header>
-
-  <div class="banner">
-    <h1>SILVA BLOX</h1>
-    <p>🔥 ENTREGA EM ATÉ 5 MINUTOS | 100% SEGURANÇA 🔥</p>
+  <div class="rodape">
+    <p>Instagram | TikTok | Discord</p>
   </div>
-
-  <div id="estoque"></div>
-
-  <script>
-    // DADOS DE TESTE - PRA VER COMO FICA
-    const contas = [
-      {nome: "CURSED DUAL + GODHUMAN", usuario: "silva123", preco: "23,99"},
-      {nome: "BUDDHA + SOUL GUITAR", usuario: "silva456", preco: "35,00"},
-      {nome: "KIT FRUTAS MITICAS", usuario: "silva789", preco: "50,00"}
-    ];
-
-    let html = "";
-    contas.forEach(conta => {
-      html += `
-        <div class="conta">
-          <div class="conta-topo">CONTA DISPONÍVEL</div>
-          <div class="conta-img">
-            <img src="https://i.imgur.com/8Km7sZp.png" alt="Conta"> 
-          </div>
-          <div class="conta-info">
-            <h3>⚔️ ${conta.nome} ⚔️</h3>
-            <p><b>Usuário:</b> ${conta.usuario}</p>
-            <p class="preco">R$ ${conta.preco}</p>
-            <p class="entrega">Entrega imediata</p>
-            <button class="btn" onclick="alert('Chama no suporte pra comprar!')">🛒 COMPRAR AGORA</button>
-          </div>
-        </div>
-      `;
-    });
-    document.getElementById("estoque").innerHTML = html;
-  </script>
 </body>
 </html>
+       
+ 
+    
+       
